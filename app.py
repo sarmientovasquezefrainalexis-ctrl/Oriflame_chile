@@ -1,29 +1,38 @@
 import streamlit as st
 import pandas as pd
 from io import BytesIO
+import os
 
 # Configuración de la página
 st.set_page_config(page_title="Gestor Oriflame Chile", page_icon="🛍️", layout="wide")
 
-# BASE DE DATOS MAESTRA CHILE CON ENLACES REALES RESPALDADOS PARA LA NUBE
+# Función inteligente para conectar y cargar imágenes de tu carpeta local
+def cargar_imagen_local(nombre_archivo):
+    ruta_completa = os.path.join("imagenes", nombre_archivo)
+    if os.path.exists(ruta_completa):
+        return ruta_completa
+    # Cuadro gris seguro si la imagen no existe en la carpeta
+    return "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300' viewBox='0 0 400 300'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' font-family='sans-serif' font-size='16' fill='%23888888' text-anchor='middle'>Imagen de Catálogo</text></svg>"
+
+# BASE DE DATOS MAESTRA CHILE CON PRECIOS REALES Y RUTAS CORREGIDAS
 PRODUCTOS_MAESTROS = {
     "30123": {
         "nombre": "Crema de Día NovAge Ultimate Lift",
         "resena": "Crema reafirmante de alto rendimiento con tecnología AspartoLift. Restaura la elasticidad de la piel de forma prolongada.",
         "precio_comercio": 45990,
-        "imagen": "https://picsum.photos"
+        "imagen": cargar_imagen_local("crema.jpg")  # Conectado a tu carpeta local
     },
     "31542": {
         "nombre": "Máscara de Pestañas Giordani Gold",
         "resena": "Máscara alargadora premium enriquecida con microfibras que extienden las pestañas visiblemente dando volumen.",
         "precio_comercio": 14990,
-        "imagen": "https://picsum.photos"
+        "imagen": cargar_imagen_local("rimel.jpg")   # Conectado a tu carpeta local
     },
     "32630": {
         "nombre": "Fragancia Eclat Homme Eau de Toilette",
         "resena": "Una fragancia sofisticada con notas de cedrat y cuero. Elegancia francesa clásica diseñada para el hombre moderno.",
         "precio_comercio": 32990,
-        "imagen": "https://picsum.photos"
+        "imagen": cargar_imagen_local("perfume.jpg") # Conectado a tu carpeta local
     }
 }
 
@@ -62,7 +71,6 @@ with tab1:
                 col_img, col_txt, col_prc = st.columns([1, 2, 1])
                 
                 with col_img:
-                    # En la nube este comando cargará la foto sin restricciones
                     st.image(producto["imagen"], use_container_width=True)
                         
                 with col_txt:
@@ -150,6 +158,7 @@ with tab2:
         file_name="inventario_oriflame_chile.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
+
 
 
 
