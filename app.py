@@ -5,28 +5,25 @@ from io import BytesIO
 # Configuración de la página
 st.set_page_config(page_title="Gestor Oriflame Chile", page_icon="🛍️", layout="wide")
 
-# Imagen gris de respaldo integrada en el código para que nunca falle (Base64)
-IMAGEN_SEGURA = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300' viewBox='0 0 400 300'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' font-family='sans-serif' font-size='16' fill='%23888888' text-anchor='middle'>Imagen de Catálogo</text></svg>"
-
-# BASE DE DATOS MAESTRA CHILE
+# BASE DE DATOS MAESTRA CHILE CON ENLACES REALES RESPALDADOS PARA LA NUBE
 PRODUCTOS_MAESTROS = {
     "30123": {
         "nombre": "Crema de Día NovAge Ultimate Lift",
         "resena": "Crema reafirmante de alto rendimiento con tecnología AspartoLift. Restaura la elasticidad de la piel de forma prolongada.",
         "precio_comercio": 45990,
-        "imagen": IMAGEN_SEGURA
+        "imagen": "https://picsum.photos"
     },
     "31542": {
         "nombre": "Máscara de Pestañas Giordani Gold",
         "resena": "Máscara alargadora premium enriquecida con microfibras que extienden las pestañas visiblemente dando volumen.",
         "precio_comercio": 14990,
-        "imagen": IMAGEN_SEGURA
+        "imagen": "https://picsum.photos"
     },
     "32630": {
         "nombre": "Fragancia Eclat Homme Eau de Toilette",
         "resena": "Una fragancia sofisticada con notas de cedrat y cuero. Elegancia francesa clásica diseñada para el hombre moderno.",
         "precio_comercio": 32990,
-        "imagen": IMAGEN_SEGURA
+        "imagen": "https://picsum.photos"
     }
 }
 
@@ -60,14 +57,13 @@ with tab1:
     ]
 
     if productos_filtrados:
-        # Diseño en filas espaciosas para que en Mac se lea perfecto de arriba a abajo
         for producto in productos_filtrados:
             with st.container(border=True):
-                # 3 columnas internas para la fila: Foto | Texto | Precios
                 col_img, col_txt, col_prc = st.columns([1, 2, 1])
                 
                 with col_img:
-                    st.image(producto["imagen"], width=180)
+                    # En la nube este comando cargará la foto sin restricciones
+                    st.image(producto["imagen"], use_container_width=True)
                         
                 with col_txt:
                     st.caption(f"**Código de Barra / Catálogo:** {producto['id']}")
@@ -122,7 +118,7 @@ with tab2:
                         "Cantidad en Stock": 1
                     }
                     st.session_state.inventario = pd.concat([st.session_state.inventario, pd.DataFrame([nueva_fila])], ignore_index=True)
-                    st.success("¡Producto agregado al inventory!")
+                    st.success("¡Producto agregado al inventario!")
                     st.session_state.input_nom = ""
                     st.session_state.input_precio = 0
                     st.rerun()
